@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Run Details — Cloudera Data Engineering</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Design system from screenshots 2 & 3: top bar + light sidebar -->
+    <header class="topbar">
+      <div class="topbar__brand">
+        <span class="logo" aria-hidden="true"></span>
+        <span class="topbar__title">CLOUDERA <strong>Data Engineering</strong></span>
+      </div>
+      <div class="topbar__actions">
+        <button type="button" class="icon-btn" aria-label="Help">?</button>
+        <button type="button" class="icon-btn" aria-label="Notifications">🔔</button>
+        <button type="button" class="icon-btn" aria-label="Profile">👤</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <nav class="sidebar__nav">
+          <a href="#" class="sidebar__link"><span class="sidebar__icon">⌂</span> Home</a>
+          <a href="#" class="sidebar__link sidebar__link--active"><span class="sidebar__icon">▦</span> Jobs</a>
+          <a href="#" class="sidebar__link"><span class="sidebar__icon">▣</span> Sessions</a>
+          <a href="#" class="sidebar__link"><span class="sidebar__icon">⎇</span> Repositories</a>
+          <a href="#" class="sidebar__link"><span class="sidebar__icon">📁</span> Resources</a>
+          <a href="#" class="sidebar__link"><span class="sidebar__icon">⚙</span> Administration</a>
+        </nav>
+        <button type="button" class="sidebar__collapse" aria-label="Collapse sidebar">«</button>
+      </aside>
+
+      <main class="main">
+        <!-- Breadcrumb pattern from screenshot 3 -->
+        <a href="#" class="back-link">← Back to Job Runs</a>
+
+        <div class="page-header">
+          <div class="page-header__title-row">
+            <span class="badge badge--run">Job Run</span>
+            <h1 class="page-title">example-virtual-env</h1>
+          </div>
+          <div class="page-header__actions">
+            <label class="cluster-select">
+              <span class="cluster-select__icon">⎔</span>
+              Virtual Cluster: <select><option>g0-demo-aws</option></select>
+            </label>
+            <button type="button" class="btn btn--secondary">Actions ▾</button>
+          </div>
+        </div>
+
+        <!-- Metadata bar: screenshot 3 pattern, content from screenshot 1 -->
+        <section class="metadata-bar" aria-label="Job run summary">
+          <div class="metadata-bar__item">
+            <span class="metadata-bar__label">Status</span>
+            <span class="status status--success">
+              <span class="status__dot" aria-hidden="true">✓</span> Succeeded
+            </span>
+          </div>
+          <div class="metadata-bar__item">
+            <span class="metadata-bar__label">Run ID</span>
+            <span class="metadata-bar__value"><a href="#">4</a></span>
+          </div>
+          <div class="metadata-bar__item">
+            <span class="metadata-bar__label">Duration</span>
+            <span class="metadata-bar__value">1.9 min</span>
+          </div>
+          <div class="metadata-bar__item">
+            <span class="metadata-bar__label">Start time</span>
+            <span class="metadata-bar__value">May 13, 2026, 5:30:34 PM</span>
+          </div>
+          <div class="metadata-bar__item">
+            <span class="metadata-bar__label">Environment</span>
+            <span class="metadata-bar__value">test-01</span>
+          </div>
+        </section>
+
+        <!-- Primary tabs: screenshot 2 underline style -->
+        <nav class="tabs" role="tablist">
+          <button type="button" class="tabs__tab tabs__tab--active" role="tab" aria-selected="true">Timeline</button>
+          <button type="button" class="tabs__tab" role="tab">Trends</button>
+          <button type="button" class="tabs__tab" role="tab">Configuration</button>
+          <button type="button" class="tabs__tab" role="tab">Logs</button>
+          <button type="button" class="tabs__tab" role="tab">Spark UI</button>
+          <button type="button" class="tabs__tab" role="tab">
+            Sharing <span class="badge badge--new">NEW</span>
+          </button>
+        </nav>
+
+        <!-- Timeline content in white card (screenshot 2 table container pattern) -->
+        <section class="card timeline-panel" role="tabpanel">
+          <header class="timeline-panel__header">
+            <h2 class="timeline-panel__title">Summary</h2>
+            <p class="timeline-panel__subtitle">
+              View your job run progression in chronological order for both primary and subordinate stages.
+            </p>
+          </header>
+
+          <ol class="timeline" aria-label="Job run timeline">
+            <li class="timeline__item">
+              <div class="timeline__row">
+                <span class="timeline__status timeline__status--success" aria-hidden="true">✓</span>
+                <div class="timeline__body">
+                  <div class="timeline__primary">
+                    <strong>Succeeded</strong>
+                    <span class="timeline__component">Runtime API Server</span>
+                  </div>
+                  <button type="button" class="link-btn timeline__toggle" aria-expanded="false">Show details ▾</button>
+                </div>
+                <time class="timeline__time" datetime="2026-05-13T17:32:30">May 13, 2026, 5:32:30 PM</time>
+              </div>
+            </li>
+
+            <li class="timeline__item">
+              <div class="timeline__row">
+                <span class="timeline__status timeline__status--success" aria-hidden="true">✓</span>
+                <div class="timeline__body">
+                  <div class="timeline__primary">
+                    <strong>Running</strong>
+                    <span class="timeline__component">Spark Container</span>
+                  </div>
+                  <button type="button" class="link-btn timeline__toggle" aria-expanded="false">Show details ▾</button>
+                </div>
+                <time class="timeline__time" datetime="2026-05-13T17:31:45">May 13, 2026, 5:31:45 PM</time>
+              </div>
+            </li>
+
+            <li class="timeline__item timeline__item--expanded">
+              <div class="timeline__row">
+                <span class="timeline__status timeline__status--success" aria-hidden="true">✓</span>
+                <div class="timeline__body">
+                  <div class="timeline__primary">
+                    <strong>Starting</strong>
+                    <span class="timeline__component">Runtime API Server</span>
+                  </div>
+                  <button type="button" class="link-btn timeline__toggle" aria-expanded="true">Hide details ▴</button>
+                </div>
+                <time class="timeline__time" datetime="2026-05-13T17:30:50">May 13, 2026, 5:30:50 PM</time>
+              </div>
+              <ul class="timeline__substeps">
+                <li class="timeline__substep">
+                  <span class="timeline__status timeline__status--success" aria-hidden="true">✓</span>
+                  <span><strong>Livy Batch Job Submission</strong> — Runtime API Server</span>
+                  <time>May 13, 2026, 5:30:48 PM</time>
+                </li>
+                <li class="timeline__substep">
+                  <span class="timeline__status timeline__status--success" aria-hidden="true">✓</span>
+                  <span><strong>Livy Batch Job Creation</strong> — Runtime API Server</span>
+                  <time>May 13, 2026, 5:30:46 PM</time>
+                </li>
+                <li class="timeline__substep">
+                  <span class="timeline__status timeline__status--success" aria-hidden="true">✓</span>
+                  <span><strong>Pod Template Creation</strong> — Runtime API Server</span>
+                  <time>May 13, 2026, 5:30:44 PM</time>
+                </li>
+              </ul>
+            </li>
+
+            <li class="timeline__item">
+              <div class="timeline__row">
+                <span class="timeline__status timeline__status--success" aria-hidden="true">✓</span>
+                <div class="timeline__body">
+                  <div class="timeline__primary">
+                    <strong>Preparing</strong>
+                    <span class="timeline__component">Runtime API Server</span>
+                  </div>
+                  <button type="button" class="link-btn timeline__toggle" aria-expanded="false">Show details ▾</button>
+                </div>
+                <time class="timeline__time" datetime="2026-05-13T17:30:34">May 13, 2026, 5:30:34 PM</time>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
